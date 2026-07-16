@@ -1,5 +1,46 @@
 # Changes
 
+## 2026-07-16 - P3 - Observe the bounded amplitude clamp with hostile inputs
+
+### Summary
+
+Closed a verification gap where the `updateWithLevel(_:)` amplitude clamp was
+pinned only as source text and the one hosted fixture that observed `amplitude`
+used in-range levels, so a mutation that left the clamp byte-identical and then
+overwrote its result passed both `make check` and the hosted tests. The shipped
+clamp is correct; only the verification was blind.
+
+### Work completed
+
+- Added four hosted UIKit fixtures that observe `amplitude` after out-of-range
+  levels, infinite and NaN levels, out-of-range idle amplitude, and NaN idle
+  amplitude.
+- Added render-test source contracts for the new fixture names and their hostile
+  inputs.
+- Added nine contract-checker mutations that remove each new fixture or weaken
+  its hostile input back to an in-range value.
+- Recorded the reproduction, the control, and the honest ceiling in a focused
+  plan.
+
+### Threads
+
+- Started: bounded amplitude behavioral observation — implementation complete.
+- Continued: hosted UIKit verification — pending exact-head CI, since local
+  `swiftc` and `xcodebuild` are unavailable.
+- Stopped: closing the same class for the `draw(_:)` density, frequency, and
+  line-width clamps — deferred because it needs hosted pixel fixtures rather
+  than the public `amplitude` getter.
+
+### Files changed
+
+- `Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift` — four hostile
+  amplitude fixtures.
+- `scripts/check-sinewaveform-source.py` — render-test contracts for the new
+  fixtures.
+- `Tests/ContractCheckerTests/test_waveform_execution_contract.py` — nine
+  fixture-removal and input-weakening mutations.
+- `docs/plans/2026-07-16-bounded-amplitude-behavior.md` — plan and evidence.
+
 ## 2026-06-26 14:36 UTC - P2 - Invalidate live waveform rendering properties
 
 ### Summary

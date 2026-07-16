@@ -604,6 +604,10 @@ def waveform_checks():
         "testNilBackgroundLeavesRenderedPixelTransparent",
         "testTranslucentBackgroundIsCompositedOnce",
         "testBackgroundLevelUpdateHandsOffToMainThread",
+        "testOutOfRangeLevelsClampToTheUnitInterval",
+        "testNonFiniteLevelsResolveToBoundedAmplitude",
+        "testOutOfRangeIdleAmplitudeIsClamped",
+        "testNonFiniteIdleAmplitudeUsesInspectableFallback",
         "testRenderingPropertiesInvalidateDisplay",
         "testIdleWaveformStaysInCenterPixelBand",
         "testActiveWaveformOccupiesUpperAndLowerPixelBands",
@@ -618,6 +622,12 @@ def waveform_checks():
         "backgroundReturned.wait(timeout: .now() + 1)",
         "XCTAssertEqual(view.amplitude, 0.25)",
         "XCTAssertEqual(view.amplitude, 0.75)",
+        "view.updateWithLevel(2.0)",
+        "view.updateWithLevel(-1.0)",
+        "view.updateWithLevel(.infinity)",
+        "view.updateWithLevel(.nan)",
+        "view.idleAmplitude = 5.0",
+        "view.idleAmplitude = .nan",
         "XCTAssertTrue(view.layer.needsDisplay(), property)",
     ):
         if fragment not in render_test:
