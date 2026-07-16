@@ -63,6 +63,44 @@ final class SineWaveformRenderTests: XCTestCase {
         wait(for: [updateApplied], timeout: 1)
     }
 
+    func testOutOfRangeLevelsClampToTheUnitInterval() {
+        let view = SiriWaveformView(frame: CGRect(x: 0, y: 0, width: 40, height: 20))
+
+        view.updateWithLevel(2.0)
+        XCTAssertEqual(view.amplitude, 1.0, accuracy: 1e-9, "a level above the unit interval must clamp to 1")
+
+        view.updateWithLevel(-1.0)
+        XCTAssertEqual(view.amplitude, 0.01, accuracy: 1e-9, "a level below the unit interval must fall back to idle amplitude")
+    }
+
+    func testNonFiniteLevelsResolveToBoundedAmplitude() {
+        let view = SiriWaveformView(frame: CGRect(x: 0, y: 0, width: 40, height: 20))
+
+        view.updateWithLevel(.infinity)
+        XCTAssertEqual(view.amplitude, 1.0, accuracy: 1e-9, "an infinite level must clamp to 1")
+
+        view.updateWithLevel(.nan)
+        XCTAssertEqual(view.amplitude, 0.01, accuracy: 1e-9, "a NaN level must use the idle amplitude")
+        XCTAssertTrue(view.amplitude.isFinite, "amplitude must stay finite for a NaN level")
+    }
+
+    func testOutOfRangeIdleAmplitudeIsClamped() {
+        let view = SiriWaveformView(frame: CGRect(x: 0, y: 0, width: 40, height: 20))
+        view.idleAmplitude = 5.0
+
+        view.updateWithLevel(0.0)
+        XCTAssertEqual(view.amplitude, 1.0, accuracy: 1e-9, "an idle amplitude above the unit interval must clamp to 1")
+    }
+
+    func testNonFiniteIdleAmplitudeUsesInspectableFallback() {
+        let view = SiriWaveformView(frame: CGRect(x: 0, y: 0, width: 40, height: 20))
+        view.idleAmplitude = .nan
+
+        view.updateWithLevel(0.0)
+        XCTAssertEqual(view.amplitude, 0.01, accuracy: 1e-9, "a NaN idle amplitude must use its inspectable default fallback")
+        XCTAssertTrue(view.amplitude.isFinite, "amplitude must stay finite for a NaN idle amplitude")
+    }
+
     func testRenderingPropertiesInvalidateDisplay() {
         let view = SiriWaveformView(frame: CGRect(x: 0, y: 0, width: 40, height: 20))
         let mutations: [(String, (SiriWaveformView) -> Void)] = [

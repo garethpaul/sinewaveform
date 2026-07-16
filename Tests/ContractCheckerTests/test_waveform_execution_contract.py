@@ -341,6 +341,60 @@ class WaveformExecutionContractTests(unittest.TestCase):
                 "return normalizedValue(value, minimum: 0.0, maximum: 1.0, fallback: 0.0)",
                 "return 0.0",
             ),
+            "out_of_range_level_fixture_removed": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "testOutOfRangeLevelsClampToTheUnitInterval",
+                "disabledOutOfRangeLevelsClampToTheUnitInterval",
+            ),
+            "nonfinite_level_fixture_removed": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "testNonFiniteLevelsResolveToBoundedAmplitude",
+                "disabledNonFiniteLevelsResolveToBoundedAmplitude",
+            ),
+            "out_of_range_idle_amplitude_fixture_removed": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "testOutOfRangeIdleAmplitudeIsClamped",
+                "disabledOutOfRangeIdleAmplitudeIsClamped",
+            ),
+            "nonfinite_idle_amplitude_fixture_removed": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "testNonFiniteIdleAmplitudeUsesInspectableFallback",
+                "disabledNonFiniteIdleAmplitudeUsesInspectableFallback",
+            ),
+            "out_of_range_level_input_weakened": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "view.updateWithLevel(2.0)",
+                "view.updateWithLevel(0.5)",
+            ),
+            "nonfinite_level_input_weakened": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "view.updateWithLevel(.nan)",
+                "view.updateWithLevel(0.5)",
+            ),
+            "infinite_level_input_weakened": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "view.updateWithLevel(.infinity)",
+                "view.updateWithLevel(0.5)",
+            ),
+            "out_of_range_idle_amplitude_input_weakened": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "view.idleAmplitude = 5.0",
+                "view.idleAmplitude = 0.5",
+            ),
+            "nonfinite_idle_amplitude_input_weakened": lambda checkout: self.replace_once(
+                checkout,
+                "Tests/SineWaveformRenderTests/SineWaveformRenderTests.swift",
+                "view.idleAmplitude = .nan",
+                "view.idleAmplitude = 0.5",
+            ),
         }
 
         for name, mutate in mutations.items():
