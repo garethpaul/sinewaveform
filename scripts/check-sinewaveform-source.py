@@ -36,6 +36,8 @@ EXECUTION_CONTRACT_HASHES = {
     "Tests/WaveformMathTests/main.swift": "735ef34cc9affe9efe44e015a722d6632e2ea85c250fb7db7c656b6021e59b24",
     "scripts/run-waveform-math-tests.sh": "156169416ec43dae2730fbf22dfac7ddc87fce9c1da05faa4863615b301b153b",
     "scripts/verify-waveform-math-execution.py": "eb5042f68e29d1b5840083da440b3ebf6b87ece2e7ac321b7ca6226fdb789cbb",
+    "scripts/run-ios-render-tests.sh": "a33b3b3b01e10dd28d012cb7e9e1d70f357bb72f0a241a1022fde26ca7cec502",
+    "scripts/test-makefile-root.sh": "6755bb4329c1cb18e2edc5f1c694a1f062106aa8b9314838329dccd445f4c560",
 }
 
 EXPECTED_WORKFLOW = """name: Check

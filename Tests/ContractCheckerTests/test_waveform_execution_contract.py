@@ -268,12 +268,37 @@ class WaveformExecutionContractTests(unittest.TestCase):
 
     def test_rejects_additional_adversarial_mutations(self):
         runner_command = 'exec "$PYTHON" "$ROOT/scripts/verify-waveform-math-execution.py" --swiftc "$SWIFTC"'
+        root_runner_anchor = 'ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && /bin/pwd -P)'
+        root_runner_success = (
+            'printf \'%s\\n\' "Makefile root tests passed: 147 executed target/authority cases, '
+            "1 dollar-syntax checkout case, 2 MAKEFILE_LIST rejections, "
+            '3 contained startup-boundary cases, and 10 mode-flag rejections"'
+        )
+        render_runner_command = 'exec "$XCODEBUILD" \\'
         mutations = {
             "runner_exit_before_execution": lambda checkout: self.replace_once(
                 checkout,
                 "scripts/run-waveform-math-tests.sh",
                 runner_command,
                 f"exit 0\n{runner_command}",
+            ),
+            "root_runner_exit_before_execution": lambda checkout: self.replace_once(
+                checkout,
+                "scripts/test-makefile-root.sh",
+                root_runner_anchor,
+                f"exit 0\n{root_runner_anchor}",
+            ),
+            "root_runner_forged_success": lambda checkout: self.replace_once(
+                checkout,
+                "scripts/test-makefile-root.sh",
+                root_runner_anchor,
+                f"{root_runner_success}\nexit 0\n{root_runner_anchor}",
+            ),
+            "render_runner_exit_before_execution": lambda checkout: self.replace_once(
+                checkout,
+                "scripts/run-ios-render-tests.sh",
+                render_runner_command,
+                f"exit 0\n{render_runner_command}",
             ),
             "runner_commented_execution": lambda checkout: self.replace_once(
                 checkout,

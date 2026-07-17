@@ -1,5 +1,26 @@
 # Changes
 
+## 2026-07-17 04:40 UTC - P2 - Pin root-test and render test-runner execution
+
+### Summary
+
+Closed a verification gap where two of the three script test runners had their
+contents pinned only by substring/evidence-string checks, so a runner could be
+reduced to printing its own success message and the gate stayed green.
+
+### Work completed
+
+- Added `scripts/test-makefile-root.sh` and `scripts/run-ios-render-tests.sh`
+  to `EXECUTION_CONTRACT_HASHES`, matching the existing SHA-256 pins on the
+  Makefile, the waveform math runner, and its execution verifier.
+- Added three hostile mutations mirroring the existing `runner_*` family:
+  `root_runner_exit_before_execution`, `root_runner_forged_success`, and
+  `render_runner_exit_before_execution`.
+- Verified `scripts/test-makefile-root.sh` reduced from 10,704 bytes to a
+  338-byte `printf` of its own success line passed `make check` before this
+  change and is rejected after it.
+- No behavior change to the library; this is a verification-only control.
+
 ## 2026-06-26 14:36 UTC - P2 - Invalidate live waveform rendering properties
 
 ### Summary
